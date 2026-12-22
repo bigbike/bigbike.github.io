@@ -121,7 +121,8 @@ sup {
 .page {
   max-width: 70rem;
   margin: 0 auto;
-  padding: clamp(3rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+  /* The page has no footer: it ends with the same margin it starts with. */
+  padding: clamp(3rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem);
 }
 
 /* ------------------------------------------------------------------ introduction */
@@ -439,7 +440,7 @@ h1 {
   line-height: 1.6;
 }
 
-/* ------------------------------------------------------------------ personal, footer */
+/* ------------------------------------------------------------------ personal */
 
 /* Personal notes, in the same voice as the bio. */
 .voice {
@@ -450,18 +451,6 @@ h1 {
 
 .voice p + p {
   margin-top: 0.9em;
-}
-
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  margin-top: 5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.8125rem;
 }
 
 /* ------------------------------------------------------------------ wider screens */
