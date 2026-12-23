@@ -20,8 +20,8 @@ What it writes:
 
   images/favicon.png, images/apple-touch-icon.png
       Site icons, made from the seal named in ICON_SEAL, centred on a square.
-      The characters are filled with white, so the icon looks the same on
-      light and dark browser tabs.
+      Inside the seal's outline the icon is opaque, red on white, so it looks
+      the same on light and dark browser tabs.
 
 To add a publication: put the original in images/publications/, add a line to
 PLATES, run this script, then add the entry to index.htm.
@@ -59,7 +59,7 @@ PLATES = [
 
 # x, y, width, height of the seal inside its 200x150 GIF (the same for all styles), with a 2 px margin.
 SEAL_BOX = (18, 0, 158, 150)
-ICON_SEAL = "maoStyle"  # the Mao-style seal, white characters on red
+ICON_SEAL = "maoStyle-2"  # the Mao-style seal in relief: red characters and a red frame on white
 ICON_COLOUR = (214, 51, 40)  # the light-theme --seal colour
 ICON_FILL = 0.94  # share of the icon's side taken by the seal's longer dimension
 
@@ -119,7 +119,7 @@ def seal_alpha(gif):
 
 
 def seal_interior(alpha, w, h):
-    """1 for each pixel inside the seal's outline, carved characters included.
+    """1 for each pixel inside the seal's outline, characters and ground included.
 
     A pixel is inside when the seal's body lies on both sides of it in its row and in
     its column. The result is drawn in one pixel from the outline, so the body keeps
@@ -176,7 +176,7 @@ def main():
 
         # Site icons. The seal's body sits off-centre in SEAL_BOX and differs from style to
         # style, so the icon is cut to the body itself and centred on a square. Inside the
-        # outline the icon is opaque (red body, white characters), so it reads the same on
+        # outline the icon is opaque (the seal's red on white), so it reads the same on
         # light and dark browser tabs; outside it is transparent.
         alpha = seal_alpha(SEALS / f"{ICON_SEAL}.gif")
         inside = seal_interior(alpha, bw, bh)
